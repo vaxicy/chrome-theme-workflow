@@ -1,6 +1,6 @@
 # Chrome 主题工作流
 
-> 从一张配色图到可以上架的 Chrome 主题：配色量化、真实截图加工、商店素材、推送 GitHub、打出一个上传包，全部按六个阶段走，其中两处停下来等你确认。
+> 看到喜欢的色卡，就把它变成一套 Chrome 主题——纯色，不加背景图。从配色量化到推送仓库，六步走完，其中两处停下来等你确认。
 
 <p align="center">
   <img src="https://img.shields.io/badge/Agent%20Skills-skill-blue.svg" alt="Agent Skills">
@@ -12,9 +12,20 @@
 
 简体中文 | [English](README.md)
 
-这是一个 **Agent Skill**，把「想做一款 Chrome 主题」变成可以直接提交的成品仓库：配色撞色判断、主题命名、扁平 logo 候选、真实安装截图的确定性脱敏、商店截图与宣传图、README、GitHub 推送，以及唯一的上传 zip，都有现成流程。
+这是一个 **Agent Skill**，专门做一件事：你给一张喜欢的色卡，它把色卡变成 Chrome 主题。配色撞色判断、主题命名、扁平 logo 候选、真实安装截图的确定性脱敏、商店截图与宣传图、README、GitHub 推送，以及唯一的上传 zip，都有现成流程。
 
 一份代码，四个宿主：**WorkBuddy**、**CodeBuddy**、Claude Code 和 Codex 读的是同一份 `SKILL.md` + `scripts/` + `references/`。
+
+---
+
+## 从色卡到主题
+
+| 你提供 | 得到 |
+|---|---|
+| 一张喜欢的色卡 / 配色图（截图、图片，或直接给色值） | 一套 Chrome 主题：边框、工具栏、新标签页、按钮、链接、强调色都取自这张卡 |
+| 两次简单选择：主题名和 logo 候选 | 128×128 扁平 logo、README、GitHub 仓库、真实截图做的商店素材，以及唯一的上传 zip |
+
+> **纯色主题，不带背景图。** 色卡只提供颜色，不生成也不写入新标签页背景图：`theme.images.theme_ntp_background` 保持不设置，新标签页就是采样出来的纯色。商店截图来自真实安装后的主题，不靠凭空画的背景。
 
 ---
 
@@ -112,6 +123,7 @@ py -3 -m playwright install chromium
 
 ## 硬性规则
 
+- 只做纯色主题，不加新标签页背景图：`theme.images.theme_ntp_background` 保持不设置，新标签页用采样出的纯色。
 - 制作期间版本号固定 `1.0.0`，改视觉不升版本。
 - 第一张商店截图必须是真实安装截图经确定性脱敏后的结果，不用 HTML 仿浏览器，也不用 AI 重画。
 - 窗口控制按钮必须保留；按钮配色和 Google 标识都从真实截图采样。

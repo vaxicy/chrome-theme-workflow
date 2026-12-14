@@ -1,6 +1,6 @@
 # Chrome Theme Workflow
 
-> From a palette image to a published Chrome theme: measured colors, real-screenshot store art, a pushed GitHub repo and one upload zip — in six staged steps with two confirmation points.
+> See a color card you like? Turn it into a Chrome theme — solid colors only, no background image. Six staged steps from measured swatches to a pushed repo, with two confirmation points.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Agent%20Skills-skill-blue.svg" alt="Agent Skills">
@@ -12,9 +12,20 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-An **Agent Skill** that turns a Chrome theme idea into a finished, publishable repo. It encodes the full production line — palette clash check, naming, flat logo candidates, deterministic redaction of a real installed screenshot, Chrome Web Store screenshots and promo tiles, README, GitHub push and the single store upload zip.
+An **Agent Skill** built for one specific job: you show it a color card you like, and it turns that card into a Chrome theme. It handles the whole production line — palette clash check, naming, flat logo candidates, deterministic redaction of a real installed screenshot, Chrome Web Store screenshots and promo tiles, README, GitHub push and the single store upload zip.
 
 One clone, four hosts: **WorkBuddy**, **CodeBuddy**, Claude Code and Codex all read the same `SKILL.md` + `scripts/` + `references/` folder.
+
+---
+
+## From a color card to a theme
+
+| You give | You get |
+|---|---|
+| A color card / palette image you like (screenshot, PNG, or hex values) | A Chrome theme whose frame, toolbar, NTP page, buttons, links and accent come from that card |
+| Two quick decisions: a theme name and a logo candidate | A 128×128 flat logo, README, GitHub repo, real-screenshot store art and one upload zip |
+
+> **Solid-color theme, no background.** The card only supplies colors. No NTP background image is generated or added to the manifest — `theme.images.theme_ntp_background` stays unset and the new tab page is a flat sampled color. Store screenshots come from a real installed theme, never from an invented backdrop.
 
 ---
 
@@ -112,6 +123,7 @@ Every theme is driven by `<theme-dir>/theme.config.json`. Palette, manifest colo
 
 ## Hard rules
 
+- Solid colors only: no NTP background image. `theme.images.theme_ntp_background` stays unset; the new tab page uses the sampled flat color.
 - Version stays `1.0.0` during production; never bump it for visual fixes.
 - The first store screenshot is the real installed Chrome screenshot after deterministic redaction — no HTML browser mockup, no AI redraw.
 - Window controls must be present; sample their colors and the Google mark from the real screenshot.

@@ -1,6 +1,6 @@
 ---
 name: chrome-theme-workflow
-description: "End-to-end Chrome theme production workflow: evaluate palette clash, name themes, scaffold manifest, generate flat logo candidates, redact real installed screenshots, produce Chrome Web Store screenshots and promo tiles, write README/store description, push to GitHub, and package the upload zip. Use when the user asks to create, continue, fix, package, or publish a Chrome theme. 中文：Chrome 主题从配色、命名、logo、实机截图、商店素材到打包推送的完整工作流。"
+description: "Turn a favorite color card into a solid-color Chrome theme with no background image: sample the colors, check clashes, name the theme, generate a flat logo, redact a real installed screenshot into store art, write the README/store description, push to GitHub and build one upload zip. Use when the user shows a palette card they like and wants a Chrome theme made from it. 中文：把喜欢的色卡转成纯色 Chrome 主题（无背景图）：配色采样与撞色判断、命名、logo、实机截图脱敏、商店素材、README、推送与打包。"
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 compatibility: Agent Skills spec; works in WorkBuddy and CodeBuddy (install with install.py), plus Claude Code and Codex through the bundled entry adapters.
 ---
@@ -9,7 +9,7 @@ compatibility: Agent Skills spec; works in WorkBuddy and CodeBuddy (install with
 
 ## Overview
 
-This skill encodes a repeatable production line for Chrome themes. It turns a palette image or a theme idea into a finished theme folder, real-screenshot-based store assets, a pushed GitHub repository, and a single store upload zip.
+This skill encodes a repeatable production line for Chrome themes. Its main input is a color card the user likes: sample its colors into a **solid-color theme with no background image**, then produce a finished theme folder, real-screenshot-based store assets, a pushed GitHub repository, and a single store upload zip.
 
 The workflow is deliberately staged. Do not collapse stages unless the user explicitly asks. Each stage has a visible deliverable and, at two points, requires user confirmation.
 
@@ -17,8 +17,8 @@ The workflow is deliberately staged. Do not collapse stages unless the user expl
 
 Trigger this skill when the user:
 
-- Provides a palette image and asks whether colors clash, or asks for theme naming ideas.
-- Asks to create a new Chrome theme, continue a theme, choose a logo, or change the NTP background.
+- Shows a color card or palette image they like and wants it turned into a Chrome theme.
+- Asks whether the colors clash, asks for theme naming ideas, or asks to tune the flat surface colors of an existing solid-color theme.
 - Provides an installed-theme screenshot so store assets can be produced.
 - Asks to optimize a theme README, push to GitHub, package a 1.0.0 zip, or provide an English store description.
 - Reports a Chrome theme asset defect: pale logo, missing window buttons, white edge around a logo, green letterbox bars, promo shadow, wrong Google color, or unresolved screenshot layout.
@@ -129,6 +129,7 @@ Read `references/release-workflow.md`.
 
 ## Hard Rules
 
+- Solid colors only: the card's colors fill the frame, toolbar, NTP page, buttons, links and accent. No NTP background image — leave `theme.images.theme_ntp_background` unset; the new tab page stays a flat sampled color.
 - Version stays `1.0.0` during production; never increment for visual fixes.
 - Logo is exported only at 128×128 and stored under `logo/`.
 - First store screenshot must be the real installed Chrome screenshot after deterministic redaction; no HTML browser mockup and no AI redraw.

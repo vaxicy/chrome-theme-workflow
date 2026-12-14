@@ -4,11 +4,12 @@ Apply these rules in priority order when they conflict with older habits.
 
 ## Highest priority
 
-1. **Store screenshot 1 is a real installed screenshot.** Use deterministic same-color redaction. Do not draw an HTML browser mockup and do not use AI redraw.
-2. **Never package unless creating a remote repository or the user explicitly asks.** When creating a remote repo, package one upload zip and give one short English store description in the same turn.
-3. **Store description means one short English paragraph for the description field.** Do not provide a separate summary unless asked.
-4. **GitHub addresses must be clickable Markdown links.** Never put a bare URL only in a code block.
-5. **Category is not an approval gate.** Discuss traffic/discovery, not compliance risk.
+1. **Solid-color theme from a color card, no background image.** Map the card's colors to flat Chrome surfaces only. Never set `theme.images.theme_ntp_background`; the new tab page stays a flat sampled color.
+2. **Store screenshot 1 is a real installed screenshot.** Use deterministic same-color redaction. Do not draw an HTML browser mockup and do not use AI redraw.
+3. **Never package unless creating a remote repository or the user explicitly asks.** When creating a remote repo, package one upload zip and give one short English store description in the same turn.
+4. **Store description means one short English paragraph for the description field.** Do not provide a separate summary unless asked.
+5. **GitHub addresses must be clickable Markdown links.** Never put a bare URL only in a code block.
+6. **Category is not an approval gate.** Discuss traffic/discovery, not compliance risk.
 
 ## Production preferences
 
