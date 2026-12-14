@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.codebuddy/
+.workbuddy/
+.DS_Store
+*.zip
+*.crx
+*.vsix
+commit_msg.txt

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Example Theme",
+  "description": "A short manifest description under 132 characters.",
+  "icons": {
+    "128": "logo/logo.png"
+  },
+  "theme": {
+    "colors": {},
+    "properties": {
+      "ntp_logo_alternate": 1,
+      "ntp_single_row_shortcuts": true
+    },
+    "color_scheme": "light",
+    "default_color_scheme": "light"
+  }
+}

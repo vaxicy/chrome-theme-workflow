@@ -1,0 +1,94 @@
+{
+  "slug": "example-theme",
+  "name": "Example Theme",
+  "version": "1.0.0",
+  "description": "A short manifest description under 132 characters.",
+  "store_description": "Example Theme is a calm Chrome theme with a simple frame, a soft toolbar and a light New Tab Page. Deep ink keeps tabs, bookmarks and icons readable. Solid colors only, no wallpaper.",
+  "github": {
+    "slug": "vaxicy/example-theme",
+    "description": "A short Chrome theme description for the GitHub repository."
+  },
+  "manifest": {
+    "theme": {
+      "colors": {
+        "frame": [0, 0, 0],
+        "frame_inactive": [30, 30, 30],
+        "toolbar": [200, 200, 200],
+        "tab_text": [255, 255, 255],
+        "tab_background_text": [255, 255, 255],
+        "tab_background_text_inactive": [220, 220, 220],
+        "bookmark_text": [30, 30, 30],
+        "toolbar_text": [30, 30, 30],
+        "toolbar_button_icon": [30, 30, 30],
+        "omnibox_background": [255, 255, 255],
+        "omnibox_text": [30, 30, 30],
+        "ntp_background": [245, 245, 245],
+        "ntp_text": [30, 30, 30],
+        "ntp_link": [70, 70, 70],
+        "ntp_header": [200, 200, 200],
+        "button_background": [180, 180, 180],
+        "button_background_secondary": [160, 160, 160]
+      },
+      "properties": {
+        "ntp_logo_alternate": 1,
+        "ntp_single_row_shortcuts": true
+      },
+      "color_scheme": "light",
+      "default_color_scheme": "light"
+    }
+  },
+  "palette": [
+    {"name": "Ink", "hex": "#000000", "role": "Frame", "ink": "#FFFFFF"},
+    {"name": "Mist", "hex": "#C8C8C8", "role": "Toolbar", "ink": "#1E1E1E"},
+    {"name": "Paper", "hex": "#F5F5F5", "role": "New Tab page", "ink": "#1E1E1E"}
+  ],
+  "logo": {
+    "selected": "01",
+    "tokens": {},
+    "candidates": [
+      {
+        "id": "01",
+        "name": "example-mark",
+        "description": "A simple flat mark.",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 256 256\"><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"#C8C8C8\"/><circle cx=\"128\" cy=\"128\" r=\"40\" fill=\"#000000\"/></svg>"
+      }
+    ]
+  },
+  "screenshot": {
+    "source": "C:/path/to/installed-screenshot.png",
+    "size": [1080, 643],
+    "redactions": [
+      {"rect": [840, 0, 972, 30], "fill": "frame"},
+      {"line": [840, 31, 972, 31], "fill_pixel": [400, 31]},
+      {"rect": [810, 36, 1055, 64], "fill": "toolbar"},
+      {"rect": [32, 66, 620, 95], "fill": "toolbar"}
+    ],
+    "avatar_row_fill": {
+      "source_x": 1030,
+      "y_range": [108, 138],
+      "target_x_range": [1038, 1064]
+    },
+    "output_size": [1280, 800],
+    "fit": "stretch"
+  },
+  "store_assets": {
+    "background": "#EAF0F4",
+    "intro_kicker": "A QUIET MOMENT",
+    "intro_title": "Example Theme",
+    "intro_subtitle": "A calm palette for a quieter browser.",
+    "intro_footer": "Native Chrome interface · Solid colors · No wallpaper required",
+    "small": {
+      "title": "Example Theme",
+      "copy": "A quieter browser.",
+      "kicker": "CHROME THEME"
+    },
+    "wide": {
+      "title": "Example<br>Theme",
+      "copy": "Soft frame.<br>Calm toolbar. Light page.",
+      "kicker": "CHROME THEME"
+    }
+  },
+  "paths": {
+    "upload_zip": "D:/迅雷下载/vibe coding/example-theme-1.0.0.zip"
+  }
+}
